@@ -1,0 +1,121 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Motion graphics with Claude, free: the 2 lookbooks + 3 prompts | @vibha.in.progress</title>
+<meta name="description" content="Make Jitter and Animos style motion graphics for your videos with Claude, for free: the two lookbook websites, the 3 prompts from the reel and the tweak prompts. Guide by @vibha.in.progress.">
+<style>:root{--bg:#F6F0E6;--card:#FFFCF7;--ink:#211C17;--mut:#6E645A;--line:#E8DDCD;--acc:#D97757;--acc2:#C4633F;--soft:#F5DFD3;
+--sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;
+--mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Monaco,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);color:var(--ink);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;
+background:radial-gradient(120% 60% at 100% 0%,#FBE7DB 0%,rgba(251,231,219,0) 60%),var(--bg);background-repeat:no-repeat}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 18px 56px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:600;font-size:14px;color:var(--mut);letter-spacing:.01em}
+.spark{width:26px;height:26px;display:block}
+.spark.sm{width:16px;height:16px;display:inline-block;vertical-align:-3px;margin-right:4px}
+.spark.big{width:40px;height:40px}
+.hero{padding:22px 0 26px}
+.hero h1{font-size:44px;line-height:1.02;font-weight:800;letter-spacing:-.035em;margin:22px 0 16px}
+.hero h1 .big{color:var(--acc);display:block;font-size:96px;letter-spacing:-.05em;line-height:.9;margin-bottom:6px}
+.sub{font-size:17px;color:#4A423A;max-width:560px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.meta span{font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.how{background:var(--ink);color:#F6F0E6;border-radius:24px;padding:24px 20px 22px;margin:6px 0 34px;box-shadow:0 18px 40px -24px rgba(33,28,23,.55)}
+.how h2{font-size:22px;letter-spacing:-.02em;margin-bottom:14px}
+.how ol{list-style:none;counter-reset:s;display:grid;gap:10px}
+.how li{counter-increment:s;display:grid;grid-template-columns:24px 1fr;gap:12px;font-size:16px;color:#E9E1D5;align-items:start}
+.how li::before{content:counter(s);flex:0 0 24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center;margin-top:0}
+.how li b{color:#fff}
+.prompt{margin:18px 0 12px;background:#FFFCF7;border-radius:16px;padding:10px 10px 10px 12px;display:flex;align-items:center;gap:10px;color:var(--ink)}
+.clip{font-family:var(--mono);font-size:12px;background:var(--soft);color:var(--acc2);border-radius:8px;padding:5px 8px;white-space:nowrap}
+.typed{flex:1;font-family:var(--mono);font-size:14px;color:#4A423A;min-width:0}
+.typed b{color:var(--ink)}
+.send{width:34px;height:34px;border-radius:10px;background:var(--acc);display:grid;place-items:center;flex:0 0 34px}
+.send .ps{width:18px;height:18px}.send .ps path{fill:#fff}
+.note{font-size:14px;color:#C9BFB2}
+.grp{margin-top:38px}.grp.first{margin-top:0}
+.gh{margin-bottom:14px}
+.gh h2{font-size:28px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.gh p{color:var(--mut);font-size:15px;margin-top:4px}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 16px 15px;box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 10px 24px -20px rgba(80,50,20,.35)}
+.card.feat{border:1.5px solid #EDBFA8;background:linear-gradient(180deg,#FFF6F0 0%,var(--card) 55%)}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.num{font-family:var(--mono);font-size:12px;font-weight:700;color:#fff;background:var(--acc);border-radius:999px;padding:3px 9px;letter-spacing:.02em}
+.tag{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--acc2)}
+.code{font-family:var(--mono);font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.2;word-break:break-word}
+.code .sl{color:var(--acc)}
+.look{font-size:15px;color:#3E3730;margin:6px 0 12px}
+.film{border-top:1px dashed var(--line);padding-top:11px}
+.fh{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--acc2);margin-bottom:7px}
+.cam{width:17px;height:17px;color:var(--acc)}
+.film ul{list-style:none;display:grid;gap:5px}
+.film li{position:relative;padding-left:15px;font-size:14.5px;color:#4A423A;line-height:1.45}
+.film li::before{content:"";position:absolute;left:2px;top:.6em;width:5px;height:5px;border-radius:50%;background:var(--acc)}
+.divider{display:flex;align-items:center;gap:14px;margin:44px 0 6px;color:var(--acc2);font-weight:800;font-size:15px;letter-spacing:.06em;text-transform:uppercase}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:#E3CDBD}
+.studio{margin-top:52px;border-radius:28px;padding:28px 22px 24px;background:linear-gradient(160deg,#FFF8F2 0%,#FBE3D5 100%);border:1.5px solid #EDBFA8;box-shadow:0 24px 50px -30px rgba(196,99,63,.55)}
+.sh{display:flex;align-items:center;gap:12px}
+.eyebrow{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--acc2)}
+.studio h2{font-size:40px;font-weight:800;letter-spacing:-.04em;margin:14px 0 10px}
+.studio>p{font-size:16px;color:#4A423A}
+.ticks{list-style:none;margin:16px 0 18px;display:grid;gap:9px}
+.ticks li{position:relative;padding-left:30px;font-size:15.5px;font-weight:500}
+.ticks li::before{content:"";position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.3l3 3 6-6.4' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
+.price{display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid #EDCDBB;border-radius:18px;padding:14px 16px}
+.amt{font-size:42px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.once{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--mut);margin-top:2px}
+.price p{font-size:14.5px;color:#4A423A;border-left:1px solid var(--line);padding-left:16px}
+.cta{display:block;text-decoration:none;margin-top:14px;text-align:center;background:var(--acc);color:#fff;font-weight:700;font-size:16px;border-radius:14px;padding:15px 16px;box-shadow:0 10px 22px -12px rgba(196,99,63,.9)}
+.sign{text-align:center;padding:40px 10px 8px}
+.sign p{color:#4A423A;font-size:16px;max-width:460px;margin:0 auto}
+.sign .love{font-size:24px;font-weight:800;letter-spacing:-.02em;color:var(--ink);margin-top:16px}
+.sign .handle{font-size:13px;color:var(--mut);margin-top:6px;font-weight:600}
+@media (min-width:700px){.wrap{padding:44px 32px 72px}.grid{grid-template-columns:1fr 1fr;gap:14px}.hero h1{font-size:60px}.hero h1 .big{font-size:128px}.how{padding:28px 30px}.studio{padding:36px 36px 30px}}
+@media (min-width:1060px){.grid{grid-template-columns:repeat(3,1fr)}}
+
+.sec{margin:34px 0 0}.sec>h2{font-size:28px;font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-bottom:6px}.sec>p.lead{color:#4A423A;margin-bottom:14px;max-width:640px}
+.tool{display:flex;gap:14px;align-items:flex-start}.tool .ic{flex:0 0 48px;height:48px;border-radius:14px;display:grid;place-items:center;font-weight:800;color:#fff;font-size:18px}
+.tool h3{font-size:19px;letter-spacing:-.02em}.tool p{font-size:15px;color:#4A423A;margin-top:4px}.tool a.go{display:inline-block;margin-top:10px;font-weight:700;color:var(--acc2);text-decoration:none}
+.pcard h3{font-size:17px;letter-spacing:-.01em;margin-bottom:8px}.pcard .tag{display:inline-block;font-size:12px;font-weight:700;color:var(--acc2);background:var(--soft);border-radius:999px;padding:4px 10px;margin-bottom:10px}
+.ptext{font-family:var(--mono);font-size:14px;line-height:1.55;background:#FBF6EE;border:1px dashed #E3D3BE;border-radius:12px;padding:12px 12px;white-space:pre-wrap;color:#2c2620}
+.copy{margin-top:10px;border:0;background:var(--ink);color:#fff;font-weight:700;font-size:13px;border-radius:10px;padding:9px 14px;cursor:pointer}
+.tips{list-style:none;display:grid;gap:10px}.tips li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-size:15px}.tips li b{display:block;margin-bottom:2px}
+.honest{margin:40px 0 0;background:var(--ink);color:#F6F0E6;border-radius:24px;padding:24px 20px}.honest h2{font-size:26px;letter-spacing:-.03em;margin:8px 0 10px}.honest p{color:#E9E1D5;font-size:16px}.honest .eyebrow{color:#F2B9A1}
+.honest .cta{margin-top:18px}
+@media(min-width:760px){.g2{grid-template-columns:1fr 1fr!important}.g3{grid-template-columns:repeat(3,1fr)!important}}
+</style></head><body><main class="wrap">
+<header class="hero"><div class="brand"><svg class="spark" viewBox="0 0 248 248" aria-hidden="true"><path d="M52.4285 162.873L98.7844 136.879L99.5485 134.602L98.7844 133.334H96.4921L88.7237 132.862L62.2346 132.153L39.3113 131.207L17.0249 130.026L11.4214 128.844L6.2 121.873L6.7094 118.447L11.4214 115.257L18.171 115.847L33.0711 116.911L55.485 118.447L71.6586 119.392L95.728 121.873H99.5485L100.058 120.337L98.7844 119.392L97.7656 118.447L74.5877 102.732L49.4995 86.1905L36.3823 76.62L29.3779 71.7757L25.8121 67.2858L24.2839 57.3608L30.6515 50.2716L39.3113 50.8623L41.4763 51.4531L50.2636 58.1879L68.9842 72.7209L93.4357 90.6804L97.0015 93.6343L98.4374 92.6652L98.6571 91.9801L97.0015 89.2625L83.757 65.2772L69.621 40.8192L63.2534 30.6579L61.5978 24.632C60.9565 22.1032 60.579 20.0111 60.579 17.4246L67.8381 7.49965L71.9133 6.19995L81.7193 7.49965L85.7946 11.0443L91.9074 24.9865L101.714 46.8451L116.996 76.62L121.453 85.4816L123.873 93.6343L124.764 96.1155H126.292V94.6976L127.566 77.9197L129.858 57.3608L132.15 30.8942L132.915 23.4505L136.608 14.4708L143.994 9.62643L149.725 12.344L154.437 19.0788L153.8 23.4505L150.998 41.6463L145.522 70.1215L141.957 89.2625H143.994L146.414 86.7813L156.093 74.0206L172.266 53.698L179.398 45.6635L187.803 36.802L193.152 32.5484H203.34L210.726 43.6549L207.415 55.1159L196.972 68.3492L188.312 79.5739L175.896 96.2095L168.191 109.585L168.882 110.689L170.738 110.53L198.755 104.504L213.91 101.787L231.994 98.7149L240.144 102.496L241.036 106.395L237.852 114.311L218.495 119.037L195.826 123.645L162.07 131.592L161.696 131.893L162.137 132.547L177.36 133.925L183.855 134.279H199.774L229.447 136.524L237.215 141.605L241.8 147.867L241.036 152.711L229.065 158.737L213.019 154.956L175.45 145.977L162.587 142.787H160.805V143.85L171.502 154.366L191.242 172.089L215.82 195.011L217.094 200.682L213.91 205.172L210.599 204.699L188.949 188.394L180.544 181.069L161.696 165.118H160.422V166.772L164.752 173.152L187.803 207.771L188.949 218.405L187.294 221.832L181.308 223.959L174.813 222.777L161.187 203.754L147.305 182.486L136.098 163.345L134.745 164.2L128.075 235.42L125.019 239.082L117.887 241.8L111.902 237.31L108.718 229.984L111.902 215.452L115.722 196.547L118.779 181.541L121.58 162.873L123.291 156.636L123.14 156.219L121.773 156.449L107.699 175.752L86.304 204.699L69.3663 222.777L65.291 224.431L58.2867 220.768L58.9235 214.27L62.8713 208.48L86.304 178.705L100.44 160.155L109.551 149.507L109.462 147.967L108.959 147.924L46.6977 188.512L35.6182 189.93L30.7788 185.44L31.4156 178.115L33.7079 175.752L52.4285 162.873Z" fill="#D97757"/></svg><span>@vibha.in.progress</span></div>
+<h1><span class="big">Motion</span> graphics with Claude, for free</h1>
+<p class="sub">The two websites I use as lookbooks, the exact 3 prompts from the reel, and the small tweak prompts that make the result feel like yours.</p>
+<div class="meta"><span>2 lookbooks</span><span>3 prompts + 4 tweaks</span><span>free</span></div></header>
+
+<section class="how"><h2>How it works</h2><ol>
+<li><span><b>Find a look you love.</b> Scroll Jitter or Animos and pick one animation.</span></li>
+<li><span><b>Screen record 4 to 6 seconds of it.</b> Just the animation, no menus.</span></li>
+<li><span><b>Upload the recording to Claude</b> with one of the prompts below.</span></li>
+<li><span><b>Tweak it 2 or 3 times</b>, then record it full screen and drop it into your edit.</span></li></ol>
+<div class="prompt"><span class="clip">jitter-title.mov</span><span class="typed">Rebuild this title animation from my screen recording…</span></div></section>
+
+<section class="sec"><h2>The 2 lookbooks</h2><p class="lead">These are where the ideas come from. You don't need an account to browse them.</p>
+<div class="grid g2">
+<div class="card tool"><div class="ic" style="background:#7b61ff">J</div><div><h3>Jitter</h3><p>100+ free motion templates: titles, kinetic text, charts, logos, buttons, social posts. You can already change colour and speed inside Jitter itself.</p><a class="go" href="https://jitter.video/templates/">Open Jitter templates →</a></div></div>
+<div class="card tool"><div class="ic" style="background:#1d8cf8">A</div><div><h3>Animos</h3><p>3D showcase layouts: globes, walls, tunnels, rings and cascades. Great for showing off a lot of work at once, like your reel covers.</p><a class="go" href="https://animos.app/">Open Animos →</a></div></div></div></section>
+
+<section class="sec"><h2>The 3 prompts from the reel</h2><p class="lead">Upload your screen recording first, then paste one of these. Change the bits in my words to yours.</p>
+<div class="grid g3"><div class="card pcard"><span class="tag">Jitter · title</span><h3>1. Recreate a title animation</h3><div class="ptext" id="p0">Rebuild this title animation from my screen recording as one HTML file for a 9:16 video. Same timing and easing, but with my words and my brand colours.</div><button class="copy" data-t="p0">Copy prompt</button></div><div class="card pcard"><span class="tag">Animos · card tunnel</span><h3>2. Rebuild a 3D showcase</h3><div class="ptext" id="p1">Rebuild this 3D card tunnel from my screen recording in HTML. Use my 12 reel covers as the cards, fly the camera through it slowly and add a speed slider.</div><button class="copy" data-t="p1">Copy prompt</button></div><div class="card pcard"><span class="tag">Jitter · kinetic text</span><h3>3. Turn a ticker into your steps</h3><div class="ptext" id="p2">Recreate this kinetic text effect from my recording. Swap the city names for my 5 steps, keep the arrows and loop it for 4 seconds.</div><button class="copy" data-t="p2">Copy prompt</button></div></div></section>
+
+<section class="sec"><h2>The tweak prompts</h2><p class="lead">Full disclosure: the first version is never perfect. These are the follow-ups I send most.</p>
+<div class="grid g2"><div class="card pcard"><h3>Slow it down</h3><div class="ptext" id="t0">Make the whole animation 30% slower and ease out more at the end, so it lands softly.</div><button class="copy" data-t="t0">Copy prompt</button></div><div class="card pcard"><h3>Swap in your own stuff</h3><div class="ptext" id="t1">Swap the placeholder images for these 12 reel covers I'm uploading. Keep them sharp, no stretching.</div><button class="copy" data-t="t1">Copy prompt</button></div><div class="card pcard"><h3>Make it glow (a little)</h3><div class="ptext" id="t2">Add a soft glow behind my title only. Keep the background clean.</div><button class="copy" data-t="t2">Copy prompt</button></div><div class="card pcard"><h3>Make it ready for my video</h3><div class="ptext" id="t3">Give me a 'record' mode: full screen 1080x1920, no buttons, plays once from the start when I press R, so I can screen record it cleanly.</div><button class="copy" data-t="t3">Copy prompt</button></div></div></section>
+
+<section class="sec"><h2>Little things that help</h2><ul class="tips">
+<li><b>Record clean.</b> Hide the cursor and menus, and record just the canvas. Claude copies what it sees.</li>
+<li><b>One effect per chat.</b> Start a new chat for each animation, so it doesn't mix two styles.</li>
+<li><b>Say the size.</b> Always mention 9:16 (1080x1920) for reels, or it may build it landscape.</li>
+<li><b>Use your own content.</b> Your covers, your words, your colours. That's what makes it yours, not a template.</li></ul></section>
+
+<section class="honest"><span class="eyebrow">Being honest with you</span><h2>This gets you started, not the exact reel you saw</h2>
+<p>The edit in the reel took more polish: the cut-outs, the timing and the little details. All of that lives inside Hop, where you can do every bit of this without the prompting. Join the waitlist and you get 50% off when it opens.</p>
+<a class="cta" href="https://hopstudio.app/waitlist">Join the Hop waitlist</a></section>
+
+<footer class="sign"><p>Start with one animation you love. Record it, paste the prompt and play with it.</p><p class="love">Love, Vibha</p><p class="handle"><svg class="spark sm" viewBox="0 0 248 248" aria-hidden="true"><path d="M52.4285 162.873L98.7844 136.879L99.5485 134.602L98.7844 133.334H96.4921L88.7237 132.862L62.2346 132.153L39.3113 131.207L17.0249 130.026L11.4214 128.844L6.2 121.873L6.7094 118.447L11.4214 115.257L18.171 115.847L33.0711 116.911L55.485 118.447L71.6586 119.392L95.728 121.873H99.5485L100.058 120.337L98.7844 119.392L97.7656 118.447L74.5877 102.732L49.4995 86.1905L36.3823 76.62L29.3779 71.7757L25.8121 67.2858L24.2839 57.3608L30.6515 50.2716L39.3113 50.8623L41.4763 51.4531L50.2636 58.1879L68.9842 72.7209L93.4357 90.6804L97.0015 93.6343L98.4374 92.6652L98.6571 91.9801L97.0015 89.2625L83.757 65.2772L69.621 40.8192L63.2534 30.6579L61.5978 24.632C60.9565 22.1032 60.579 20.0111 60.579 17.4246L67.8381 7.49965L71.9133 6.19995L81.7193 7.49965L85.7946 11.0443L91.9074 24.9865L101.714 46.8451L116.996 76.62L121.453 85.4816L123.873 93.6343L124.764 96.1155H126.292V94.6976L127.566 77.9197L129.858 57.3608L132.15 30.8942L132.915 23.4505L136.608 14.4708L143.994 9.62643L149.725 12.344L154.437 19.0788L153.8 23.4505L150.998 41.6463L145.522 70.1215L141.957 89.2625H143.994L146.414 86.7813L156.093 74.0206L172.266 53.698L179.398 45.6635L187.803 36.802L193.152 32.5484H203.34L210.726 43.6549L207.415 55.1159L196.972 68.3492L188.312 79.5739L175.896 96.2095L168.191 109.585L168.882 110.689L170.738 110.53L198.755 104.504L213.91 101.787L231.994 98.7149L240.144 102.496L241.036 106.395L237.852 114.311L218.495 119.037L195.826 123.645L162.07 131.592L161.696 131.893L162.137 132.547L177.36 133.925L183.855 134.279H199.774L229.447 136.524L237.215 141.605L241.8 147.867L241.036 152.711L229.065 158.737L213.019 154.956L175.45 145.977L162.587 142.787H160.805V143.85L171.502 154.366L191.242 172.089L215.82 195.011L217.094 200.682L213.91 205.172L210.599 204.699L188.949 188.394L180.544 181.069L161.696 165.118H160.422V166.772L164.752 173.152L187.803 207.771L188.949 218.405L187.294 221.832L181.308 223.959L174.813 222.777L161.187 203.754L147.305 182.486L136.098 163.345L134.745 164.2L128.075 235.42L125.019 239.082L117.887 241.8L111.902 237.31L108.718 229.984L111.902 215.452L115.722 196.547L118.779 181.541L121.58 162.873L123.291 156.636L123.14 156.219L121.773 156.449L107.699 175.752L86.304 204.699L69.3663 222.777L65.291 224.431L58.2867 220.768L58.9235 214.27L62.8713 208.48L86.304 178.705L100.44 160.155L109.551 149.507L109.462 147.967L108.959 147.924L46.6977 188.512L35.6182 189.93L30.7788 185.44L31.4156 178.115L33.7079 175.752L52.4285 162.873Z" fill="#D97757"/></svg>@vibha.in.progress</p></footer>
+</main><script>document.querySelectorAll('.copy').forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(document.getElementById(b.dataset.t).innerText);b.textContent='Copied ✓';setTimeout(()=>b.textContent='Copy prompt',1500)})</script></body></html>
